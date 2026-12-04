@@ -9,7 +9,7 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [A](#a) | [B](#b) | [C](#c) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [L](#l) | [M](#m) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
-### Total: 40
+### Total: 41
 
 | Skill | Category | Description |
 |-------|----------|-------------|
@@ -26,6 +26,7 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [create-web-form](coding/create-web-form/SKILL.md) (*repo*) <br> [create-web-form](https://clawhub.ai/jhauga/create-web-form) (*on ClawHub*) | [coding](coding/) | Create robust, accessible web forms with best practices for HTML structure, CSS styling, JavaScript interactivity, form validation, and server-side processing. |
 | <span id="e"></span> [em-dash](documentation/em-dash/SKILL.md) (*repo*) <br> [em-dash](https://clawhub.ai/jhauga/em-dash) (*on ClawHub*) | [documentation](documentation/) | Skill to not use em or en dashes with knowledge of knowing why not to use em dash. |
 | [exclude-prompt-data](documentation/exclude-prompt-data/SKILL.md) (*repo*) <br> [exclude-prompt-data](https://clawhub.ai/jhauga/exclude-prompt-data) (*on ClawHub*) | [documentation](documentation/) | Write only the resulting content into files. Never echo prompt instructions, rationale, or meta-commentary into documentation, comments, or code being produced from a prompt. |
+| [explain-like-i-am-5](documentation/explain-like-i-am-5/SKILL.md) (*repo*) <br> [explain-like-i-am-5](https://clawhub.ai/jhauga/explain-like-i-am-5) (*on ClawHub*) | [documentation](documentation/) | Skill to explain concepts and write, edit, or update documentation in plain language for non-technical adults, without talking down to them or restyling sections meant for developers. |
 | <span id="f"></span> [finalize-agent-prompt](ai-tools/finalize-agent-prompt/SKILL.md) (*repo*) <br> [finalize-agent-prompt](https://clawhub.ai/jhauga/finalize-agent-prompt) (*on ClawHub*) | [ai-tools](ai-tools/) | Finalize prompt file using the role of an AI agent to polish the prompt for the end user. |
 | [fix-broken-links](automation/fix-broken-links/SKILL.md) (*repo*) <br> [fix-broken-links](https://clawhub.ai/jhauga/fix-broken-links) (*on ClawHub*) | [automation](automation/) | fix-broken-links |
 | [freecad-scripts](3d/freecad-scripts/SKILL.md) (*repo*) <br> [freecad-scripts](https://clawhub.ai/jhauga/freecad-scripts) (*on ClawHub*) | [3d](3d/) | Skill that covers freecad-scripts. |
