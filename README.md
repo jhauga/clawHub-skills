@@ -9,7 +9,7 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [A](#a) | [B](#b) | [C](#c) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [L](#l) | [M](#m) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
-### Total: 41
+### Total: 42
 
 | Skill | Category | Description |
 |-------|----------|-------------|
@@ -46,6 +46,7 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | <span id="r"></span> [rhino3d-plugins](3d/rhino3d-plugins/SKILL.md) (*repo*) <br> [rhino3d-plugins](https://clawhub.ai/jhauga/rhino3d-plugins) (*on ClawHub*) | [3d](3d/) | Rhino3D plugin and script development skill using the RhinoCommon SDK. |
 | [rhino3d-scripts](3d/rhino3d-scripts/SKILL.md) (*repo*) <br> [rhino3d-scripts](https://clawhub.ai/jhauga/rhino3d-scripts) (*on ClawHub*) | [3d](3d/) | A skill for running scripts using the CAD program Rhinoceros 3D. |
 | <span id="s"></span> [shuffle-json-data](documentation/shuffle-json-data/SKILL.md) (*repo*) <br> [shuffle-json-data](https://clawhub.ai/jhauga/shuffle-json-data) (*on ClawHub*) | [documentation](documentation/) | Shuffle repetitive JSON objects safely by validating schema consistency before randomising entries. |
+| [social-media-manager](automation/social-media-manager/SKILL.md) (*repo*) <br> [social-media-manager](https://clawhub.ai/jhauga/social-media-manager) (*on ClawHub*) | [automation](automation/) | Expert social media manager for platform-native posts, media sizes, hashtags, social SEO and GEO/AEO, posting APIs, scheduling, and staying clear of spam rules and bot detection. Works with make-blog-post and a workspace social-brand skill. |
 | <span id="t"></span> [tldr-prompt](documentation/tldr-prompt/SKILL.md) (*repo*) <br> [tldr-prompt](https://clawhub.ai/jhauga/tldr-prompt) (*on ClawHub*) | [documentation](documentation/) | Create tldr-like summaries for ClawHub tools from URLs and queries. |
 | [typescript-coder](coding/typescript-coder/SKILL.md) (*repo*) <br> [typescript-coder](https://clawhub.ai/jhauga/typescript-coder) (*on ClawHub*) | [coding](coding/) | Skill that covers core TypeScript concepts for TypeScript programming. |
 | [typescript-package-manager](coding/typescript-package-manager/SKILL.md) (*repo*) <br> [typescript-package-manager](https://clawhub.ai/jhauga/typescript-package-manager) (*on ClawHub*) | [coding](coding/) | Skill that covers typescript-package-manager. Dependency changes, remote installer commands, and bundled helper scripts require inspection and explicit user approval before execution. |
