@@ -9,7 +9,7 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [A](#a) | [B](#b) | [C](#c) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [L](#l) | [M](#m) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
-### Total: 42
+### Total: 43
 
 | Skill | Category | Description |
 |-------|----------|-------------|
@@ -43,7 +43,8 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [multi-lang-coder](vibe-coding/multi-lang-coder/SKILL.md) (*repo*) <br> [multi-lang-coder](https://clawhub.ai/jhauga/multi-lang-coder) (*on ClawHub*) | [vibe-coding](vibe-coding/) | Converts mixed, pseudo, or multi-language input into idiomatic production code, and selects the right language when none is dictated for a new project. |
 | <span id="p"></span> [pdftk-server](coding/pdftk-server/SKILL.md) (*repo*) <br> [pdftk-server](https://clawhub.ai/jhauga/pdftk-server) (*on ClawHub*) | [coding](coding/) | Skill for using the command-line tool `pdftk` for working with PDF files. |
 | <span id="q"></span> [quasi-coder](vibe-coding/quasi-coder/SKILL.md) (*repo*) <br> [quasi-coder](https://clawhub.ai/jhauga/quasi-coder) (*on ClawHub*) | [vibe-coding](vibe-coding/) | Vibe-coding skill for interpreting and implementing code from shorthand, quasi-code, and natural language descriptions while respecting explicit constraints and target file boundaries. |
-| <span id="r"></span> [rhino3d-plugins](3d/rhino3d-plugins/SKILL.md) (*repo*) <br> [rhino3d-plugins](https://clawhub.ai/jhauga/rhino3d-plugins) (*on ClawHub*) | [3d](3d/) | Rhino3D plugin and script development skill using the RhinoCommon SDK. |
+| <span id="r"></span> [rhino3d-modeling](3d/rhino3d-modeling/SKILL.md) (*repo*) <br> [rhino3d-modeling](https://clawhub.ai/jhauga/rhino3d-modeling) (*on ClawHub*) | [3d](3d/) | Model parts in Rhino 8 and later that fit, bolt together and print: object types and commands, arrays and assemblies, 3D printing clearances, and fastener holes, inserts and nut traps. |
+| [rhino3d-plugins](3d/rhino3d-plugins/SKILL.md) (*repo*) <br> [rhino3d-plugins](https://clawhub.ai/jhauga/rhino3d-plugins) (*on ClawHub*) | [3d](3d/) | Rhino3D plugin and script development skill using the RhinoCommon SDK. |
 | [rhino3d-scripts](3d/rhino3d-scripts/SKILL.md) (*repo*) <br> [rhino3d-scripts](https://clawhub.ai/jhauga/rhino3d-scripts) (*on ClawHub*) | [3d](3d/) | A skill for running scripts using the CAD program Rhinoceros 3D. |
 | <span id="s"></span> [shuffle-json-data](documentation/shuffle-json-data/SKILL.md) (*repo*) <br> [shuffle-json-data](https://clawhub.ai/jhauga/shuffle-json-data) (*on ClawHub*) | [documentation](documentation/) | Shuffle repetitive JSON objects safely by validating schema consistency before randomising entries. |
 | [social-media-manager](automation/social-media-manager/SKILL.md) (*repo*) <br> [social-media-manager](https://clawhub.ai/jhauga/social-media-manager) (*on ClawHub*) | [automation](automation/) | Expert social media manager for platform-native posts, media sizes, hashtags, social SEO and GEO/AEO, posting APIs, scheduling, and staying clear of spam rules and bot detection. Works with make-blog-post and a workspace social-brand skill. |
