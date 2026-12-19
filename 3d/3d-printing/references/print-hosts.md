@@ -144,6 +144,8 @@ Every API call carries the key, which controls the printer, and an upload carrie
   # OctoPrint; on OctoPi it listens on 127.0.0.1:5000 behind its proxy
   ssh -N -o ExitOnForwardFailure=yes -L 15000:127.0.0.1:5000 <user>@<octoprint-host>
   # Moonraker
+  # On a shared computer, open this tunnel only if Moonraker requires authenticated
+  # loopback requests (force_logins: True with a configured user); sending a key alone is not enough.
   ssh -N -o ExitOnForwardFailure=yes -L 17125:127.0.0.1:7125 <user>@<klipper-host>
   ```
 
@@ -220,7 +222,7 @@ Use only these HTTP calls, each as its line allows. Use no websocket methods: Mo
 - **Start**, only as Starting a Print allows: OctoPrint `POST /api/files/local/<path>` with `{"command": "select", "print": true}`; Moonraker `POST /printer/print/start?filename=<path>`. `<path>` is the path the host returned for the upload (OctoPrint may change the name; Moonraker returns `item.path`), URL-encoded. Not OctoPrint's `POST /api/job` with `start`, which prints whichever file is selected, and not an upload with the start option on, which Moonraker can queue to start later.
 - **Pause, resume, cancel**, only when the user asks for that action: OctoPrint `POST /api/job` with `{"command": "pause", "action": "pause"}`, `"action": "resume"`, or `{"command": "cancel"}`; Moonraker `POST /printer/print/pause`, `/resume`, or `/cancel`. An emergency stop (Moonraker `POST /printer/emergency_stop`) only when the user asks for one. OctoPrint has no call for that here; tell the user to use the printer's own controls or switch it off.
 - **Never**, for example:
-  - OctoPrint: `POST /api/printer/command` (sends G-code); `/api/printer/printhead`, `/tool`, `/bed`, `/chamber` (moves and heats); `/api/printer/storage` and its old alias `/api/printer/sd` (the printer's storage); `/api/connection`; `POST /api/job` with `start` or `restart`; the `slice` file command, whose `print` option starts a print; `/api/system/commands/...` (restarts OctoPrint, reboots or shuts down the host); `/api/plugin/<id>`.
+  - OctoPrint: `POST /api/printer/command` (sends G-code); `/api/printer/printhead`, `/tool`, `/bed`, `/chamber` (moves and heats); `/api/printer/storage` and its old alias `/api/printer/sd` (the printer's storage); `POST /api/connection` (connects or disconnects the printer); `POST /api/job` with `start` or `restart`; the `slice` file command, whose `print` option starts a print; `/api/system/commands/...` (restarts OctoPrint, reboots or shuts down the host); `/api/plugin/<id>`.
   - Moonraker: `/printer/gcode/script` (sends G-code); `/printer/restart`, `/printer/firmware_restart`, `/server/restart`; `POST` and `DELETE` on `/server/job_queue/...` (a queued job starts when the printer is free); `/machine/reboot`, `/machine/shutdown`, `/machine/services/...`; `/machine/device_power/...` (switches power).
 
 ## Starting a Print
@@ -237,7 +239,7 @@ Start a print only when every item holds. Otherwise leave the uploaded file on t
 4. **The printer is idle.** If it is busy, disconnected, or in error, stop and report; do not connect it.
    - OctoPrint: `GET /api/printer` answers 200 with `state.flags.operational` and `state.flags.ready` true, and `state.flags.printing`, `paused`, and `error` false. It answers 409 when no printer is connected.
    - Moonraker: `GET /printer/info` shows `state` `ready`. `GET /printer/objects/query?print_stats&idle_timeout&pause_resume` shows `print_stats.state` `standby`, `complete`, or `cancelled`, `idle_timeout.state` not `Printing` (Klipper is running commands), and `pause_resume.is_paused` false. When the host has a job queue, `GET /server/job_queue/status` shows no `queued_jobs`, or `queue_state` `paused`.
-5. **One start call.** Upload with the start option off and compare the size, then send the host's start call for the path it returned, through the same tunnel or HTTPS address (Protecting the Connection). Send nothing else: no heating, moving, or G-code outside the file, and no second file. If the start call fails, report the answer and do not retry.
+5. **One start call.** Upload with the start option off and compare the size. If the host can rewrite the file, such as through Moonraker's object processing or a plugin, leave starting to the user unless the exact stored content has been retrieved through an explicitly permitted read-only call and rechecked. Otherwise send the host's start call for the path it returned, through the same tunnel or HTTPS address (Protecting the Connection). Send nothing else: no heating, moving, or G-code outside the file, and no second file. If the start call fails, report the answer and do not retry.
 
    ```bash
    # OctoPrint, through the tunnel
