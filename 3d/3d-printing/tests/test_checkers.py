@@ -285,7 +285,8 @@ class GcodeChecks(Base):
         self.assertEqual((code, status(out, "temps")), (1, "FAIL"), out)
         self.assertIn("T1 standby target still at 200 C", out)
         code, out = self.gcheck(gcode(start=start, end=["G10 P1 R0"] + end, flavor="reprapfirmware"), args=rrf)
-        self.assertEqual(code, 0, out)
+        self.assertEqual((code, status(out, "temps")), (3, "PASS"), out)
+        self.assertEqual(status(out, "bounds"), "UNVERIFIED", out)
 
     def test_long_g4_pauses_are_unverified(self):
         end = ["G4 P4294967295", "M104 S0", "M140 S0", "M84"]
@@ -341,8 +342,28 @@ class GcodeChecks(Base):
         code, out = self.gcheck(text, args=klipper)
         self.assertEqual((status(out, "temps"), status(out, "commands")), ("UNVERIFIED", "UNVERIFIED"), out)
         self.assertIn("--macro-checked", out)
-        code, out = self.gcheck(text, args=klipper + ["--macro-checked"])
+        code, out = self.gcheck(text, args=klipper + ["--macro-checked", "--extruders", "1"])
         self.assertEqual((status(out, "temps"), status(out, "commands")), ("PASS", "PASS"), out)
+
+    def test_macro_may_heat_a_nozzle_the_file_never_names(self):
+        # The macro may heat T1; M104 S0 turns off only the active nozzle.
+        klipper = [a if a != "marlin" else "klipper" for a in GCODE_ARGS] + [
+            "--start-macro", "START_PRINT:EXTRUDER_TEMP:BED_TEMP", "--pid-waits", "--macro-checked"]
+        start = ["START_PRINT EXTRUDER_TEMP=200 BED_TEMP=60", "G90", "M83", "G1 X5 Y5 Z0.2 F3000"]
+
+        def text(end):
+            return gcode(start=start, end=end, labels="klipper", flavor="klipper").replace("M82", "M83")
+
+        code, out = self.gcheck(text(["M104 S0", "M140 S0", "M84"]), args=klipper)
+        self.assertEqual(status(out, "temps"), "UNVERIFIED", out)
+        self.assertIn("may heat tools the file does not name", out)
+        code, out = self.gcheck(text(["M104 S0", "M140 S0", "M84"]), args=klipper + ["--extruders", "2"])
+        self.assertEqual(status(out, "temps"), "UNVERIFIED", out)
+        self.assertIn("T0, T1 are not turned off after it", out)
+        for end, extra in ((["TURN_OFF_HEATERS", "M84"], []), (["M104 S0", "M140 S0", "M84"], ["--extruders", "1"]),
+                           (["M104 T0 S0", "M104 T1 S0", "M140 S0", "M84"], ["--extruders", "2"])):
+            code, out = self.gcheck(text(end), args=klipper + extra)
+            self.assertEqual(status(out, "temps"), "PASS", "%s %s\n%s" % (end, extra, out))
 
 
 class StlChecks(Base):
