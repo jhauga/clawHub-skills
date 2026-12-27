@@ -9,7 +9,7 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [3](#3) | [A](#a) | [B](#b) | [C](#c) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [L](#l) | [M](#m) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
-### Total: 44
+### Total: 45
 
 | Skill | Category | Description |
 |-------|----------|-------------|
@@ -21,7 +21,8 @@ Skills are grouped into category folders listed in [categories.json](categories.
 | [adobe-illustrator-scripting](graphic-design/adobe-illustrator-scripting/SKILL.md) (*repo*) <br> [adobe-illustrator-scripting](https://clawhub.ai/jhauga/adobe-illustrator-scripting) (*on ClawHub*) | [graphic-design](graphic-design/) | New skill for working with Adobe Illustrator scripts. |
 | [automate-todo](automation/automate-todo/SKILL.md) (*repo*) <br> [automate-todo](https://clawhub.ai/jhauga/automate-todo) (*on ClawHub*) | [automation](automation/) | Skill that covers automate-todo. |
 | <span id="b"></span> [batch-files](coding/batch-files/SKILL.md) (*repo*) <br> [batch-files](https://clawhub.ai/jhauga/batch-files) (*on ClawHub*) | [coding](coding/) | Skill for creating, editing, and/or working with Windows batch files. |
-| <span id="c"></span> [content-management-systems](coding/content-management-systems/SKILL.md) (*repo*) <br> [content-management-systems](https://clawhub.ai/jhauga/content-management-systems) (*on ClawHub*) | [coding](coding/) | A new skill for working with content management systems. |
+| <span id="c"></span> [common-workflows](automation/common-workflows/SKILL.md) (*repo*) <br> [common-workflows](https://clawhub.ai/jhauga/common-workflows) (*on ClawHub*) | [automation](automation/) | Set up a new repository, or bring an existing one up to the same standard: README, LICENSE, roadmap, changelog, GitHub Pages docs site, logo and icon, and a first version, with a settings file and a script that checks the result. |
+| [content-management-systems](coding/content-management-systems/SKILL.md) (*repo*) <br> [content-management-systems](https://clawhub.ai/jhauga/content-management-systems) (*on ClawHub*) | [coding](coding/) | A new skill for working with content management systems. |
 | [convert-plaintext-to-md](documentation/convert-plaintext-to-md/SKILL.md) (*repo*) <br> [convert-plaintext-to-md](https://clawhub.ai/jhauga/convert-plaintext-to-md) (*on ClawHub*) | [documentation](documentation/) | Convert a text-based document to markdown following instructions from prompt. |
 | [create-tldr-page](documentation/create-tldr-page/SKILL.md) (*repo*) <br> [create-tldr-page](https://clawhub.ai/jhauga/create-tldr-page) (*on ClawHub*) | [documentation](documentation/) | Create a tldr page from documentation URLs and command examples, requiring both URL and command name. |
 | [create-web-form](coding/create-web-form/SKILL.md) (*repo*) <br> [create-web-form](https://clawhub.ai/jhauga/create-web-form) (*on ClawHub*) | [coding](coding/) | Create robust, accessible web forms with best practices for HTML structure, CSS styling, JavaScript interactivity, form validation, and server-side processing. |
